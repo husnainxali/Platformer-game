@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cly20ewce7j5p"
+path="res://.godot/imported/jump.wav-a1ef96b86f95032e00ffc05ca8611da9.sample"
+
+[deps]
+
+source_file="res://Platformer game/assets/brackeys_platformer_assets/brackeys_platformer_assets/sounds/jump.wav"
+dest_files=["res://.godot/imported/jump.wav-a1ef96b86f95032e00ffc05ca8611da9.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

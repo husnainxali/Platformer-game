@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ubebx6347elx"]
+
+[ext_resource type="Script" uid="uid://cn4opoyo5nwdw" path="res://Platformer game/scripts/checkpoint_data.gd" id="1_po5et"]
+
+[node name="Node" type="Node" unique_id=561932918]
+script = ExtResource("1_po5et")

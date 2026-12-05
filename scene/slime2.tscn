@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://r3nofkrth4h4"]
+
+[ext_resource type="Texture2D" uid="uid://7k4rjkad0r8i" path="res://Platformer game/assets/brackeys_platformer_assets/brackeys_platformer_assets/sprites/slime_purple.png" id="1_y64un"]
+[ext_resource type="PackedScene" uid="uid://b4k7e2aunm1w7" path="res://Platformer game/scene/killzone.tscn" id="2_wci3f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y64un"]
+atlas = ExtResource("1_y64un")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wci3f"]
+atlas = ExtResource("1_y64un")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bsfuk"]
+atlas = ExtResource("1_y64un")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6cx2"]
+atlas = ExtResource("1_y64un")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eg0p3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y64un")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wci3f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bsfuk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6cx2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hyap7"]
+size = Vector2(14, 15)
+
+[node name="slime2" type="Node2D" unique_id=641769745]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1786737907]
+sprite_frames = SubResource("SpriteFrames_eg0p3")
+
+[node name="killzone" parent="." unique_id=216074590 instance=ExtResource("2_wci3f")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=1904203592]
+position = Vector2(0, 4.5)
+shape = SubResource("RectangleShape2D_hyap7")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1630474308]
+position = Vector2(0, 4)
+target_position = Vector2(7, 0)
+
+[node name="RayCast2D2" type="RayCast2D" parent="." unique_id=1894912768]
+position = Vector2(0, 4)
+target_position = Vector2(-7, 0)

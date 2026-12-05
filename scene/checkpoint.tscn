@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c64cthciqvkwh"]
+
+[ext_resource type="Script" uid="uid://c3j5uqr3p16qj" path="res://Platformer game/scripts/checkpoint.gd" id="1_ctu4n"]
+[ext_resource type="Texture2D" uid="uid://bofbn0dtm6p0c" path="res://Platformer game/assets/Stone_Rock_Pack_v1.0/Stone_Rock_Pack/sprites/gray/rock_pile_02_gray.png" id="2_xulmp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ogq8d"]
+size = Vector2(60, 100.5)
+
+[node name="checkpoint" type="Area2D" unique_id=11873823]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_ctu4n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=90804257]
+position = Vector2(0, -24.75)
+shape = SubResource("RectangleShape2D_ogq8d")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=894334229]
+position = Vector2(1, -6)
+texture = ExtResource("2_xulmp")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
