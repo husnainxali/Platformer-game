@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dpmciyq177y68"]
+
+[ext_resource type="Script" uid="uid://x16hcx1awjba" path="res://Platformer game/scripts/global.gd" id="1_bm4er"]
+
+[node name="Node" type="Node" unique_id=670683112]
+script = ExtResource("1_bm4er")

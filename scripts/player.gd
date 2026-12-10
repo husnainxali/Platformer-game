@@ -16,6 +16,7 @@ func die() -> void:
 	if is_dead:
 		return
 	is_dead = true
+	CheckpointData.loose_life()
 	velocity.x = 0
 	animated_sprite_2d.play("die")
 
@@ -24,14 +25,12 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-
-	# Stop all input once dead, but still fall and land.
+		
 	if is_dead:
 		velocity.x = 0
 		move_and_slide()
 		return
 
-	# Handle jump.
 	if Input.is_action_just_pressed("Jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
@@ -51,4 +50,4 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_animated_sprite_2d_ready() -> void:
-	pass # Replace with function body.
+	pass 
