@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://b6ajwf8lnusiv"]
+
+[ext_resource type="Texture2D" uid="uid://d3pn3u6aw7h50" path="res://Platformer game/assets/brackeys_platformer_assets/brackeys_platformer_assets/sprites/platforms.png" id="1_2grw5"]
+[ext_resource type="PackedScene" uid="uid://b2tlyftqu0t2r" path="res://Platformer game/scene/spikes.tscn" id="2_papti"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ogq8d"]
+size = Vector2(50, 9)
+
+[node name="Node2D" type="AnimatableBody2D" unique_id=1977113910]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1027536041]
+position = Vector2(1.4766867e-07, -3.3782651)
+scale = Vector2(1.525934, 1)
+texture = ExtResource("1_2grw5")
+region_enabled = true
+region_rect = Rect2(15.9422, 16.026709, 32.137924, 9.229601)
+
+[node name="spike" parent="." unique_id=1286383790 instance=ExtResource("2_papti")]
+position = Vector2(-16, -12)
+scale = Vector2(0.5, 0.5)
+
+[node name="spike2" parent="." unique_id=740717085 instance=ExtResource("2_papti")]
+position = Vector2(-8, -12)
+scale = Vector2(0.5, 0.5)
+
+[node name="spike3" parent="." unique_id=1512704665 instance=ExtResource("2_papti")]
+position = Vector2(0, -12)
+scale = Vector2(0.5, 0.5)
+
+[node name="spike4" parent="." unique_id=349689462 instance=ExtResource("2_papti")]
+position = Vector2(8, -12)
+scale = Vector2(0.5, 0.5)
+
+[node name="spike5" parent="." unique_id=447241461 instance=ExtResource("2_papti")]
+position = Vector2(16, -12)
+scale = Vector2(0.5, 0.5)
+
+[node name="spike6" parent="." unique_id=1793407198 instance=ExtResource("2_papti")]
+position = Vector2(-16, 5)
+rotation = 3.1415927
+scale = Vector2(0.5, 0.5)
+
+[node name="spike7" parent="." unique_id=1743281668 instance=ExtResource("2_papti")]
+position = Vector2(-8, 5)
+rotation = 3.1415927
+scale = Vector2(0.5, 0.5)
+
+[node name="spike8" parent="." unique_id=699003547 instance=ExtResource("2_papti")]
+position = Vector2(0, 5)
+rotation = 3.1415927
+scale = Vector2(0.5, 0.5)
+
+[node name="spike9" parent="." unique_id=818468270 instance=ExtResource("2_papti")]
+position = Vector2(8, 5)
+rotation = 3.1415927
+scale = Vector2(0.5, 0.5)
+
+[node name="spike10" parent="." unique_id=66603578 instance=ExtResource("2_papti")]
+position = Vector2(16, 5)
+rotation = 3.1415927
+scale = Vector2(0.5, 0.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=416919908]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_ogq8d")

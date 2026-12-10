@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b2tlyftqu0t2r"]
+
+[ext_resource type="Texture2D" uid="uid://cb6l0d2rcfcsj" path="res://Platformer game/assets/16-bit-spike-Sheet.png" id="1_cxtah"]
+[ext_resource type="PackedScene" uid="uid://b4k7e2aunm1w7" path="res://Platformer game/scene/killzone.tscn" id="2_a3p2u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ogq8d"]
+size = Vector2(16, 13)
+
+[node name="spike" type="Node2D" unique_id=1286383790]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1641018465]
+texture = ExtResource("1_cxtah")
+region_enabled = true
+region_rect = Rect2(0, 0, 15.892216, 16)
+
+[node name="killzone" parent="." unique_id=216074590 instance=ExtResource("2_a3p2u")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=346574085]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_ogq8d")
