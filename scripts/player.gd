@@ -20,7 +20,6 @@ func die() -> void:
 	velocity.x = 0
 	animated_sprite_2d.play("die")
 
-
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():

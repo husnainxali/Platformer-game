@@ -34,10 +34,10 @@ animations = [{
 "texture": SubResource("AtlasTexture_kn6ct")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"heart",
 "speed": 5.0
 }]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=966031727]
+[node name="heart" type="AnimatedSprite2D" unique_id=966031727]
 sprite_frames = SubResource("SpriteFrames_ogq8d")
-frame_progress = 0.54091537
+animation = &"heart"
