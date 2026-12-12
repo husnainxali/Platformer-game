@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://be7bphbbenvgd" path="res://Platformer game/scripts/coin.gd" id="1_wi7h8"]
 [ext_resource type="Texture2D" uid="uid://bysqrncs0oa0r" path="res://Platformer game/assets/brackeys_platformer_assets/brackeys_platformer_assets/sprites/coin.png" id="2_osm01"]
+[ext_resource type="AudioStream" uid="uid://c8ebq88aa12ge" path="res://Platformer game/assets/brackeys_platformer_assets/brackeys_platformer_assets/sounds/coin.wav" id="3_osm01"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0t63x"]
 atlas = ExtResource("2_osm01")
@@ -98,6 +99,128 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_ogq8d"]
 radius = 5.0990195
 
+[sub_resource type="Animation" id="Animation_0j1l7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("pickupsound:stream")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_osm01")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("pickupsound:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_kt5wd"]
+resource_name = "coinanim"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.03333336),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.03333336),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("pickupsound:stream")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("pickupsound:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.03333336),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g58dk"]
+_data = {
+&"RESET": SubResource("Animation_0j1l7"),
+&"coinanim": SubResource("Animation_kt5wd")
+}
+
 [node name="coin" type="Area2D" unique_id=1819141746]
 collision_mask = 2
 script = ExtResource("1_wi7h8")
@@ -109,5 +232,12 @@ frame_progress = 0.5233357
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1889105858]
 shape = SubResource("CircleShape2D_ogq8d")
+
+[node name="pickupsound" type="AudioStreamPlayer2D" parent="." unique_id=1345667317]
+stream = ExtResource("3_osm01")
+bus = &"sfx"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=786887512]
+libraries/ = SubResource("AnimationLibrary_g58dk")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

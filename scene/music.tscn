@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bpoljg72q8i00"]
+
+[ext_resource type="AudioStream" uid="uid://cv3l43crn2r8b" path="res://Platformer game/assets/brackeys_platformer_assets/brackeys_platformer_assets/sounds/maksymmalko-game-game-music-581017.mp3" id="1_mu8li"]
+
+[node name="Music" type="AudioStreamPlayer2D" unique_id=1438888953]
+stream = ExtResource("1_mu8li")
+pitch_scale = 0.8
+autoplay = true
+max_distance = 4096.0
+bus = &"Music"

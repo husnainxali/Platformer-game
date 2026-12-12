@@ -1,5 +1,8 @@
 extends CharacterBody2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var dies_2: AnimationPlayer = $dies2
+@onready var jump: AudioStreamPlayer2D = $jump
+
 
 const SPEED = 120.0
 const JUMP_VELOCITY = -300.0
@@ -19,7 +22,7 @@ func die() -> void:
 	CheckpointData.loose_life()
 	velocity.x = 0
 	animated_sprite_2d.play("die")
-
+	dies_2.play("diesfx")
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
@@ -32,6 +35,7 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("Jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		jump.play()
 
 	var direction := Input.get_axis("move_left", "move_right")
 

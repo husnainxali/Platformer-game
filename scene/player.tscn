@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://daci81kgb5vif" path="res://Platformer game/scripts/player.gd" id="1_o76lm"]
 [ext_resource type="Texture2D" uid="uid://ccewdtliayiwp" path="res://Platformer game/assets/brackeys_platformer_assets/brackeys_platformer_assets/sprites/knight.png" id="2_kdwhm"]
+[ext_resource type="AudioStream" uid="uid://h1bfnu1mliqb" path="res://Platformer game/assets/brackeys_platformer_assets/brackeys_platformer_assets/sounds/hurt.wav" id="3_kdwhm"]
+[ext_resource type="AudioStream" uid="uid://cly20ewce7j5p" path="res://Platformer game/assets/brackeys_platformer_assets/brackeys_platformer_assets/sounds/jump.wav" id="4_m7vfl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
 atlas = ExtResource("2_kdwhm")
@@ -211,6 +213,66 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_eg0p3"]
 radius = 5.0
 
+[sub_resource type="Animation" id="Animation_m7vfl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("dies:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_2obkf"]
+resource_name = "diesfx"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.43333334, 0.73333335, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("dies:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.03333333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8lghx"]
+_data = {
+&"RESET": SubResource("Animation_m7vfl"),
+&"diesfx": SubResource("Animation_2obkf")
+}
+
 [node name="Player" type="CharacterBody2D" unique_id=107197124]
 z_index = 5
 collision_layer = 2
@@ -223,10 +285,19 @@ sprite_frames = SubResource("SpriteFrames_ogq8d")
 animation = &"die"
 autoplay = "idle"
 frame = 4
-frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1876115115]
 position = Vector2(-0.4196968, -6.320822)
 shape = SubResource("CircleShape2D_eg0p3")
+
+[node name="dies" type="AudioStreamPlayer2D" parent="." unique_id=298281593]
+stream = ExtResource("3_kdwhm")
+bus = &"sfx"
+
+[node name="dies2" type="AnimationPlayer" parent="." unique_id=67226893]
+libraries/ = SubResource("AnimationLibrary_8lghx")
+
+[node name="jump" type="AudioStreamPlayer2D" parent="." unique_id=1461589644]
+stream = ExtResource("4_m7vfl")
 
 [connection signal="ready" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_ready"]
