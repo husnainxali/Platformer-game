@@ -203,19 +203,48 @@ shadow_size = 5
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_by01r"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lvteg"]
+bg_color = Color(0.91764706, 0.5529412, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eici0"]
+bg_color = Color(0.91764706, 0.5529412, 0, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wuaun"]
+bg_color = Color(0.70353484, 0.37026197, 0.17939082, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w5f0d"]
+bg_color = Color(0.86074144, 0.39163232, 0.057434507, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_size = 5
+
 [node name="main menu" type="Node2D" unique_id=1396286031]
-position = Vector2(264, 96)
+position = Vector2(264, 94)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_wuaun")
 
-[node name="Panel" type="Panel" parent="." unique_id=1736943276]
+[node name="mainpanel" type="Panel" parent="." unique_id=1736943276]
 offset_left = -526.0
 offset_top = -187.0
 offset_right = 624.0
 offset_bottom = 458.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ogq8d")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Panel" unique_id=1571713213]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="mainpanel" unique_id=1571713213]
 position = Vector2(402.00003, 107.00001)
 scale = Vector2(3.1093748, 2.8125)
 sprite_frames = SubResource("SpriteFrames_ogq8d")
@@ -297,6 +326,52 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_2atga")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_by01r")
 text = "Exit Game"
 
+[node name="options" type="Panel" parent="." unique_id=1700875543]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -224.0
+offset_top = -56.000008
+offset_right = -184.0
+offset_bottom = -16.000008
+grow_horizontal = 2
+scale = Vector2(12.574413, 9.317638)
+
+[node name="Label" type="Label" parent="options" unique_id=1471176490]
+layout_mode = 1
+offset_right = 171.16006
+offset_bottom = 25.828196
+scale = Vector2(0.2341749, 0.41552776)
+theme_override_fonts/font = ExtResource("4_03pjr")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_lvteg")
+text = "Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="back" type="Button" parent="options" unique_id=119331450]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -6.3214293
+offset_top = 33.48488
+offset_right = 253.67856
+offset_bottom = 73.48488
+grow_horizontal = 2
+scale = Vector2(0.044632003, 0.14290537)
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_03pjr")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxFlat_eici0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wuaun")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w5f0d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_by01r")
+text = "Go Back"
+
 [connection signal="pressed" from="button_manager/VBoxContainer/Button" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="button_manager/VBoxContainer/Button2" to="." method="_on_option_2_pressed"]
 [connection signal="pressed" from="button_manager/VBoxContainer/Button3" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="options/back" to="." method="_on_back_pressed"]

@@ -299,5 +299,7 @@ libraries/ = SubResource("AnimationLibrary_8lghx")
 
 [node name="jump" type="AudioStreamPlayer2D" parent="." unique_id=1461589644]
 stream = ExtResource("4_m7vfl")
+volume_db = -9.0
+bus = &"sfx"
 
 [connection signal="ready" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_ready"]
