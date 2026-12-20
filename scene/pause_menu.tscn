@@ -1,0 +1,348 @@
+[gd_scene format=3 uid="uid://kwjqmpprr4ae"]
+
+[ext_resource type="Script" uid="uid://e8lcg88tmit4" path="res://Platformer game/scripts/pause_menu.gd" id="1_foyoj"]
+[ext_resource type="Shader" uid="uid://0ae2vbpd4c1o" path="res://Platformer game/assets/material/blur_shader.gdshader" id="2_kl8t4"]
+[ext_resource type="FontFile" uid="uid://dwxe08xwa2u4n" path="res://Platformer game/assets/brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="3_1n0cq"]
+[ext_resource type="Script" uid="uid://c5y4lpjkwuh6h" path="res://Platformer game/scripts/setting_panel.gd" id="4_kl8t4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iruqg"]
+shader = ExtResource("2_kl8t4")
+shader_parameter/lod = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bu4xa"]
+bg_color = Color(0.91764706, 0.5529412, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_size = 9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8v6np"]
+bg_color = Color(0.942492, 0.42923132, 0.30198, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 10.0
+expand_margin_top = 5.0
+expand_margin_right = 10.0
+expand_margin_bottom = 5.0
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g6801"]
+bg_color = Color(0.78858507, 0.2834571, 0.15790999, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jtc4q"]
+bg_color = Color(0.9411765, 0.26666668, 0.3019608, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_size = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8v6np"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_li7ly"]
+bg_color = Color(0.942492, 0.42923132, 0.30198, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 10.0
+expand_margin_top = 6.0
+expand_margin_right = 10.0
+expand_margin_bottom = 5.0
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kl8t4"]
+bg_color = Color(0.78858507, 0.2834571, 0.15790999, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1n0cq"]
+bg_color = Color(0.9411765, 0.26666668, 0.3019608, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_size = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g6801"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_foyoj"]
+bg_color = Color(0.942492, 0.42923132, 0.30198, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 10.0
+expand_margin_top = 5.0
+expand_margin_right = 10.0
+expand_margin_bottom = 5.0
+shadow_size = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jtc4q"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w5f0d"]
+bg_color = Color(0.9685362, 0.37354162, 0.37256885, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_size = 9
+
+[sub_resource type="Animation" id="Animation_8v6np"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/lod")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_g6801"]
+resource_name = "blur"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/lod")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.800000038]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jtc4q"]
+_data = {
+&"RESET": SubResource("Animation_8v6np"),
+&"blur": SubResource("Animation_g6801")
+}
+
+[node name="pause menu" type="Control" unique_id=1003430060]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_foyoj")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=169144302]
+material = SubResource("ShaderMaterial_iruqg")
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 649.0
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1364461134]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -106.75
+offset_top = -100.75
+offset_right = 106.75
+offset_bottom = 100.75
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bu4xa")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=553745663]
+layout_mode = 2
+size_flags_stretch_ratio = 1.15
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="resume" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1426254903]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.8745098, 0.20784314, 1)
+theme_override_fonts/font = ExtResource("3_1n0cq")
+theme_override_styles/normal = SubResource("StyleBoxFlat_8v6np")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_g6801")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jtc4q")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8v6np")
+text = "Resume"
+
+[node name="restart" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1867517598]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.8745098, 0.20784314, 1)
+theme_override_fonts/font = ExtResource("3_1n0cq")
+theme_override_styles/normal = SubResource("StyleBoxFlat_li7ly")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kl8t4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1n0cq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_g6801")
+text = "Restart
+"
+
+[node name="exit" type="Button" parent="PanelContainer/VBoxContainer" unique_id=57367333]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.8745098, 0.20784314, 1)
+theme_override_fonts/font = ExtResource("3_1n0cq")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_foyoj")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kl8t4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1n0cq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_jtc4q")
+text = "Exit"
+
+[node name="settings" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1367587600]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.8745098, 0.20784314, 1)
+theme_override_fonts/font = ExtResource("3_1n0cq")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_foyoj")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kl8t4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1n0cq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_jtc4q")
+text = "Settings"
+
+[node name="settingPanel" type="Panel" parent="." unique_id=1407560941]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -106.75
+offset_top = -100.75
+offset_right = 106.75
+offset_bottom = 100.75
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w5f0d")
+script = ExtResource("4_kl8t4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="settingPanel" unique_id=1202473067]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 100.0
+offset_right = 106.0
+offset_bottom = 100.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+size_flags_stretch_ratio = 1.15
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 57.87)
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="go back" type="Button" parent="settingPanel" unique_id=718756600]
+layout_mode = 0
+offset_left = 54.75
+offset_top = 175.75
+offset_right = 158.75
+offset_bottom = 191.75
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_position = Vector2(0, 74.815)
+theme_override_colors/font_color = Color(1, 0.8745098, 0.20784314, 1)
+theme_override_fonts/font = ExtResource("3_1n0cq")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_foyoj")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kl8t4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1n0cq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_jtc4q")
+text = "Go back"
+
+[node name="bgmusic" type="HSlider" parent="settingPanel" unique_id=1331616845]
+layout_mode = 0
+offset_left = -0.25
+offset_top = 49.75
+offset_right = 213.25
+offset_bottom = 65.75
+max_value = 1.0
+step = 0.05
+
+[node name="sfxsound" type="HSlider" parent="settingPanel" unique_id=1105889830]
+layout_mode = 0
+offset_left = -0.25
+offset_top = 111.75
+offset_right = 213.25
+offset_bottom = 127.75
+max_value = 1.0
+step = 0.05
+
+[node name="Label" type="Label" parent="settingPanel" unique_id=974074708]
+layout_mode = 0
+offset_left = -0.25
+offset_top = 21.75
+offset_right = 245.75
+offset_bottom = 43.75
+scale = Vector2(0.825, 0.825)
+theme_override_colors/font_color = Color(1, 0.8745098, 0.20784314, 1)
+theme_override_fonts/font = ExtResource("3_1n0cq")
+text = "Background music"
+
+[node name="Label2" type="Label" parent="settingPanel" unique_id=121008695]
+layout_mode = 0
+offset_left = -0.25
+offset_top = 95.75
+offset_right = 245.75
+offset_bottom = 117.75
+scale = Vector2(0.825, 0.825)
+theme_override_colors/font_color = Color(1, 0.8745098, 0.20784314, 1)
+theme_override_fonts/font = ExtResource("3_1n0cq")
+text = "Sound effects"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1769643294]
+libraries/ = SubResource("AnimationLibrary_jtc4q")
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="settingPanel/go back" to="." method="_on_go_back_pressed"]
+[connection signal="value_changed" from="settingPanel/bgmusic" to="settingPanel" method="_on_bgmusic_value_changed"]
+[connection signal="value_changed" from="settingPanel/sfxsound" to="settingPanel" method="_on_sfxsound_value_changed"]

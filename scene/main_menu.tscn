@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ccewdtliayiwp" path="res://Platformer game/assets/brackeys_platformer_assets/brackeys_platformer_assets/sprites/knight.png" id="2_w5f0d"]
 [ext_resource type="Texture2D" uid="uid://mdyfe0215v42" path="res://Platformer game/assets/brackeys_platformer_assets/brackeys_platformer_assets/sprites/world_tileset.png" id="3_eici0"]
 [ext_resource type="FontFile" uid="uid://dwxe08xwa2u4n" path="res://Platformer game/assets/brackeys_platformer_assets/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="4_03pjr"]
+[ext_resource type="Script" uid="uid://bpmomisiwxq2m" path="res://Platformer game/scripts/options.gd" id="5_w5f0d"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ogq8d"]
 bg_color = Color(0.43487754, 0.083348446, 0.14378193, 1)
@@ -336,6 +337,7 @@ offset_right = -184.0
 offset_bottom = -16.000008
 grow_horizontal = 2
 scale = Vector2(12.574413, 9.317638)
+script = ExtResource("5_w5f0d")
 
 [node name="Label" type="Label" parent="options" unique_id=1471176490]
 layout_mode = 1
@@ -371,7 +373,50 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_w5f0d")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_by01r")
 text = "Go Back"
 
+[node name="volume" type="HSlider" parent="options" unique_id=1163928234]
+layout_mode = 0
+offset_left = 13.678572
+offset_top = 22.5379
+offset_right = 104.90057
+offset_bottom = 47.9729
+scale = Vector2(0.27, 0.27)
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="Label2" type="Label" parent="options/volume" unique_id=1809810460]
+layout_mode = 0
+offset_left = -51.250454
+offset_top = 7.94988
+offset_right = 42.749546
+offset_bottom = 42.94988
+scale = Vector2(0.535, 0.535)
+theme_override_fonts/font = ExtResource("4_03pjr")
+text = "Volume
+"
+
+[node name="mute" type="CheckBox" parent="options" unique_id=1839577470]
+layout_mode = 0
+offset_left = 22.744598
+offset_top = 10.088394
+offset_right = 46.7446
+offset_bottom = 34.088394
+scale = Vector2(0.46, 0.46)
+
+[node name="Label" type="Label" parent="options/mute" unique_id=313210550]
+layout_mode = 0
+offset_left = -26.624111
+offset_top = 11.665579
+offset_right = 21.375889
+offset_bottom = 34.66558
+scale = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("4_03pjr")
+theme_override_font_sizes/font_size = 12
+text = "Mute"
+
 [connection signal="pressed" from="button_manager/VBoxContainer/Button" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="button_manager/VBoxContainer/Button2" to="." method="_on_option_2_pressed"]
 [connection signal="pressed" from="button_manager/VBoxContainer/Button3" to="." method="_on_exit_pressed"]
 [connection signal="pressed" from="options/back" to="." method="_on_back_pressed"]
+[connection signal="value_changed" from="options/volume" to="options" method="_on_volume_value_changed"]
+[connection signal="toggled" from="options/mute" to="options" method="_on_mute_toggled"]
